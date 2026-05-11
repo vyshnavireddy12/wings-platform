@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  wings-db:
+    image: mongo:latest
+    container_name: wings-db
+    ports:
+      - "27017:27017"
+    volumes:
+      - wings-mongo-data:/data/db
+    restart: unless-stopped
+
+  wings-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: wings-backend
+    ports:
+      - "8000:8000"
+    depends_on:
+      - wings-db
+    env_file:
+      - .env
+    environment:
+      # Instruct the FastAPI backend to connect to the internal MongoDB container network
+      - MONGODB_URI=mongodb://wings-db:27017
+    restart: unless-stopped
+
+  wings-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: wings-frontend
+    ports:
+      # Map the Nginx container port 80 to the host port 5173 (to match your dev setup)
+      - "5173:80"
+    depends_on:
+      - wings-backend
+    restart: unless-stopped
+
+volumes:
+  wings-mongo-data:
+    name: wings-mongo-data

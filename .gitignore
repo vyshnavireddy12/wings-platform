@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+.env
+*.pyc
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
+.mypy_cache/
+.wings_memory.json
+node_modules/
+dist/
+out.txt
+aws_check.txt
+aws_status.txt
