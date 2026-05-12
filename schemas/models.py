@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Dict, Any, Annotated, Union, TypedDict
+from typing import List, Dict, Any, Annotated, Union, TypedDict, Literal, Optional
 import operator
 from enum import Enum
 
@@ -63,12 +63,17 @@ class RcaAgentOutput(BaseModel):
 class ActionPayload(BaseModel):
     action_id: str
     resource_id: str
-    action_type: str
+    action_type: Literal["REVOKE_SG_RULE", "DELETE_EBS_VOLUME", "BLOCK_S3_PUBLIC_ACCESS", "STOP_EC2_INSTANCE", "DEACTIVATE_IAM_KEY", "revoke_iam", "delete_snapshot", "rightsize", "terminate", "delete", "unknown"] = Field(..., description="The specific type of action to execute.")
     command: str
     confidence_score: float = Field(..., ge=0, le=100)
     tier: int = Field(..., ge=1, le=3)
     status: str = Field(default="PENDING", description="PENDING, EXECUTED, ROLLBACK, PENDING_HUMAN_APPROVAL, FAILED")
     reasoning: str
+    
+    # Advanced Action Parameters
+    sg_protocol: Optional[str] = Field(None, description="The network protocol (tcp, udp, icmp) for security group rule revocation")
+    sg_port: Optional[int] = Field(None, description="The specific port number for security group rule revocation")
+    sg_cidr: Optional[str] = Field(None, description="The CIDR block (e.g., 0.0.0.0/0) to be revoked from the security group")
 
 class AnalysisResult(BaseModel):
     agent_name: str
@@ -82,15 +87,15 @@ from typing import Annotated, List, Dict, Any, Union
 class GovernanceState(TypedDict):
     """
     State representing the LangGraph state for the governance agents.
-    Simplified for sequential processing.
+    Uses operator.add for list fields to allow parallel accumulation.
     """
     account_id: str
     region: str
-    cost_recommendations: List[Dict[str, Any]]
-    security_findings: List[Dict[str, Any]]
-    observability_events: List[Dict[str, Any]]
-    rca_reports: List[Dict[str, Any]]
-    actions: List[Dict[str, Any]]
+    cost_recommendations: Annotated[List[Dict[str, Any]], operator.add]
+    security_findings: Annotated[List[Dict[str, Any]], operator.add]
+    observability_events: Annotated[List[Dict[str, Any]], operator.add]
+    rca_reports: Annotated[List[Dict[str, Any]], operator.add]
+    actions: Annotated[List[Dict[str, Any]], operator.add]
     vetted_outputs: Dict[str, Any]
 
 class ScanRequest(BaseModel):

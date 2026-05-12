@@ -100,7 +100,7 @@ async def observability_node(state: GovernanceState) -> dict:
     Output a strict JSON list of ObservabilityEvents.
     """
     
-    llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0, max_retries=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0, max_retries=0)
     structured_llm = llm.with_structured_output(ObservabilityAgentOutput)
     
     try:

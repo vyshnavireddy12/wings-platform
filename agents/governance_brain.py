@@ -36,8 +36,10 @@ async def calculate_action_confidence(action_type: str, environment: str, resour
     base_scores = {
         "delete_snapshot": 95.0,
         "rightsize": 85.0,
-        "terminate": 60.0,
-        "put-public-access-block": 98.0,
+        "block_s3_public_access": 98.0,
+        "stop_ec2_instance": 60.0,
+        "revoke_sg_rule": 50.0,
+        "delete_ebs_volume": 50.0,
         "revoke_iam": 70.0
     }
     

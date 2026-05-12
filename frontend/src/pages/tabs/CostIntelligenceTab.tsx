@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { DollarSign, TrendingDown, HardDrive, Server } from 'lucide-react';
@@ -5,15 +6,46 @@ import { type ScanResponse, type CostOptimizationRecommendation } from '../../ap
 
 const COLORS = ['#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4', '#10b981', '#ec4899'];
 
-const spendVsSavingsData = [
-  // Static history removed to prevent showing mock data
-];
 
 export function CostIntelligenceTab() {
-  const { data } = useOutletContext<{ data: ScanResponse }>();
-  
+  const { data, refreshScan } = useOutletContext<{ data: ScanResponse, refreshScan: () => void }>();
+  const [busyId, setBusyId] = useState<string | null>(null);
+
   // Extract cost findings
   const findings: CostOptimizationRecommendation[] = data.vetted_outputs?.cost?.findings || [];
+
+  const handleQuickAction = async (finding: CostOptimizationRecommendation) => {
+    // Find the corresponding ActionPayload in data.actions
+    const actions = data.actions || [];
+    console.log("Looking for action for resource:", finding.resource_id);
+    console.log("Available actions:", actions);
+    
+    const action = actions.find(a => 
+      a.resource_id === finding.resource_id && 
+      (a.status === 'PENDING_HUMAN_APPROVAL' || a.status === 'PENDING')
+    );
+    
+    if (!action) {
+      const existingAction = actions.find(a => a.resource_id === finding.resource_id);
+      if (existingAction) {
+        alert(`Action for ${finding.resource_id} is in status: ${existingAction.status}. Quick actions only work for PENDING approval.`);
+      } else {
+        alert(`No remediation action generated for ${finding.resource_id}. Try refreshing the scan.`);
+      }
+      return;
+    }
+
+    setBusyId(finding.resource_id);
+    try {
+      const { approveAction } = await import('../../api');
+      await approveAction(action.action_id, action.resource_id, action.action_type, true);
+      refreshScan();
+    } catch (error) {
+      alert("Failed to execute quick action.");
+    } finally {
+      setBusyId(null);
+    }
+  };
   
   // Aggregate waste by resource type
   const wasteMap = findings.reduce((acc, finding) => {
@@ -71,10 +103,21 @@ export function CostIntelligenceTab() {
         <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6">
           <p className="text-slate-400 text-sm font-medium mb-4">Quick Actions</p>
           <div className="space-y-3">
-            {findings.slice(0, 2).map((f, i) => (
-              <button key={i} className="w-full bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-lg py-2 px-3 transition-colors flex items-center gap-2 overflow-hidden">
-                {f.resource_type === 'EC2' ? <Server className="w-4 h-4 text-amber-400 shrink-0" /> : <HardDrive className="w-4 h-4 text-red-400 shrink-0" />} 
-                <span className="truncate">{f.action_type}: {f.resource_id}</span>
+            {findings.slice(0, 3).map((f, i) => (
+              <button 
+                key={i} 
+                onClick={() => handleQuickAction(f)}
+                disabled={busyId === f.resource_id}
+                className="w-full bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white text-sm font-medium rounded-lg py-2.5 px-3 transition-colors flex items-center gap-2 overflow-hidden border border-slate-700 hover:border-blue-500/50 group"
+              >
+                {busyId === f.resource_id ? (
+                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin shrink-0" />
+                ) : (
+                  f.resource_type === 'EC2' ? <Server className="w-4 h-4 text-amber-400 shrink-0" /> : <HardDrive className="w-4 h-4 text-red-400 shrink-0" />
+                )} 
+                <span className="truncate group-hover:text-blue-400 transition-colors">
+                  {busyId === f.resource_id ? 'Executing...' : `${f.action_type}: ${f.resource_id}`}
+                </span>
               </button>
             ))}
             {findings.length === 0 && (

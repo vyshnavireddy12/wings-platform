@@ -114,8 +114,10 @@ async def approve_action(request: ApprovalRequest):
     """
     Handles incoming Tier 3 approvals from the React UI.
     Records the human decision into Institutional Memory so the Brain learns.
+    Actually EXECUTES the command if approved.
     """
     try:
+        # Record the decision for Institutional Memory
         await db.decision_memory.insert_one({
             "action_id": request.action_id,
             "resource_id": request.resource_id,
@@ -127,8 +129,43 @@ async def approve_action(request: ApprovalRequest):
         logger.error(f"Failed to write decision memory: {e}")
 
     if request.approved:
-        print(f"[API] Action {request.action_id} APPROVED by human. Executing...")
-        return {"status": "success", "action_id": request.action_id, "state": "EXECUTED"}
+        print(f"[API] Action {request.action_id} APPROVED by human. Fetching command...")
+        
+        # Look up the command in audit logs (Institutional Memory)
+        command_to_run = None
+        try:
+            # We look for the most recent audit log entry that contains this action_id
+            logs = await db.audit_logs.find()
+            for log in reversed(logs):
+                state = log.get("state_snapshot", {})
+                actions = state.get("actions", [])
+                for action in actions:
+                    if action.get("action_id") == request.action_id:
+                        command_to_run = action.get("command")
+                        break
+                if command_to_run: break
+        except Exception as e:
+            logger.error(f"Failed to lookup command in logs: {e}")
+
+        if not command_to_run:
+            # Fallback for demo: reconstruct common commands if log lookup fails
+            if request.action_type == "DELETE_EBS_VOLUME":
+                command_to_run = f"aws ec2 delete-volume --volume-id {request.resource_id}"
+            elif request.action_type == "STOP_EC2_INSTANCE":
+                command_to_run = f"aws ec2 stop-instances --instance-ids {request.resource_id}"
+            else:
+                raise HTTPException(status_code=404, detail="Action command not found in logs and no fallback available.")
+
+        from agents.action_executor import ActionExecutor
+        executor = ActionExecutor()
+        
+        print(f"[API] Executing command: {command_to_run}")
+        success = await executor.execute_action(command_to_run)
+        
+        if success:
+            return {"status": "success", "action_id": request.action_id, "state": "EXECUTED"}
+        else:
+            raise HTTPException(status_code=500, detail="Command execution failed on AWS.")
     else:
         print(f"[API] Action {request.action_id} REJECTED by human. Recorded in Institutional Memory.")
         return {"status": "success", "action_id": request.action_id, "state": "REJECTED"}

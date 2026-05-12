@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { GitMerge, Clock, AlertCircle, PlayCircle, FileText, type LucideIcon } from 'lucide-react';
+import { Clock, AlertCircle, FileText, type LucideIcon } from 'lucide-react';
 import { type ScanResponse, type IncidentReport } from '../../api';
 
 export function RCATab() {

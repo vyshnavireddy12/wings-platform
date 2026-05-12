@@ -1,7 +1,10 @@
 import asyncio
+print("--- TEST PIPELINE START ---")
 import json
+from dotenv import load_dotenv
+load_dotenv()
 from agents.governance_brain import build_governance_graph
-from schemas.models import AgentState
+from schemas.models import GovernanceState
 
 async def main():
     print("Initializing Governance Brain LangGraph pipeline...")
@@ -10,10 +13,16 @@ async def main():
     app = build_governance_graph()
     
     # Create the initial state
-    initial_state = AgentState(
-        account_id="123456789012",
-        region="us-east-1"
-    )
+    initial_state = {
+        "account_id": "781860574147",
+        "region": "ap-south-1",
+        "cost_recommendations": [],
+        "security_findings": [],
+        "observability_events": [],
+        "rca_reports": [],
+        "actions": [],
+        "vetted_outputs": {}
+    }
     
     print("Executing pipeline...")
     print("Note: This requires the GEMINI_API_KEY environment variable to be set.")
@@ -21,7 +30,7 @@ async def main():
     
     try:
         # We pass the state as a dictionary
-        state_dict = initial_state.model_dump()
+        state_dict = initial_state
         final_state = await app.ainvoke(state_dict)
         
         print("=== PIPELINE EXECUTION COMPLETE ===\n")
@@ -32,9 +41,9 @@ async def main():
         cost_output = vetted.get("cost")
         if cost_output:
             print("[ Cost Intelligence Agent ]")
-            print(f"Gatekeeper Safe: {cost_output.is_safe}")
-            print(f"Findings Count: {len(cost_output.findings)}")
-            for i, rec in enumerate(cost_output.findings, 1):
+            print(f"Gatekeeper Safe: {cost_output.get('is_safe')}")
+            print(f"Findings Count: {len(cost_output.get('findings', []))}")
+            for i, rec in enumerate(cost_output.get('findings', []), 1):
                 # Ensure it's a dict or Pydantic model for printing
                 rec_dict = rec if isinstance(rec, dict) else rec.model_dump()
                 print(f"  {i}. {rec_dict.get('action_type', 'N/A').upper()} -> {rec_dict.get('resource_id')} (Env: {rec_dict.get('environment')})")
@@ -45,9 +54,9 @@ async def main():
         sec_output = vetted.get("security")
         if sec_output:
             print("[ Security Governance Agent ]")
-            print(f"Gatekeeper Safe: {sec_output.is_safe}")
-            print(f"Findings Count: {len(sec_output.findings)}")
-            for i, rec in enumerate(sec_output.findings, 1):
+            print(f"Gatekeeper Safe: {sec_output.get('is_safe')}")
+            print(f"Findings Count: {len(sec_output.get('findings', []))}")
+            for i, rec in enumerate(sec_output.get('findings', []), 1):
                 rec_dict = rec if isinstance(rec, dict) else rec.model_dump()
                 print(f"  {i}. Risk Score {rec_dict.get('composite_risk_score', 'N/A')}/100 -> {rec_dict.get('resource_id')}")
                 print(f"     Explanation: {rec_dict.get('explanation')}")
@@ -57,9 +66,9 @@ async def main():
         obs_output = vetted.get("observability")
         if obs_output:
             print("[ Observability Agent ]")
-            print(f"Gatekeeper Safe: {obs_output.is_safe}")
-            print(f"Events Count: {len(obs_output.findings)}")
-            for i, rec in enumerate(obs_output.findings, 1):
+            print(f"Gatekeeper Safe: {obs_output.get('is_safe')}")
+            print(f"Events Count: {len(obs_output.get('findings', []))}")
+            for i, rec in enumerate(obs_output.get('findings', []), 1):
                 rec_dict = rec if isinstance(rec, dict) else rec.model_dump()
                 print(f"  {i}. [{rec_dict.get('urgency', 'N/A')}] {rec_dict.get('anomaly_type')} -> {rec_dict.get('resource_id')}")
                 print(f"     Severity: {rec_dict.get('severity_score', 'N/A')}/10")
@@ -70,9 +79,9 @@ async def main():
         rca_output = vetted.get("rca")
         if rca_output:
             print("[ Root Cause Analysis Agent ]")
-            print(f"Gatekeeper Safe: {rca_output.is_safe}")
-            print(f"Reports Count: {len(rca_output.findings)}")
-            for i, rec in enumerate(rca_output.findings, 1):
+            print(f"Gatekeeper Safe: {rca_output.get('is_safe')}")
+            print(f"Reports Count: {len(rca_output.get('findings', []))}")
+            for i, rec in enumerate(rca_output.get('findings', []), 1):
                 rec_dict = rec if isinstance(rec, dict) else rec.model_dump()
                 print(f"  {i}. Incident: {rec_dict.get('incident_id')}")
                 print(f"     Root Cause: {rec_dict.get('root_cause_summary')}")

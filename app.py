@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 
 # Load env variables (AWS credentials, Gemini API keys, etc.)
 load_dotenv()
+print(f"[DEBUG] Loaded AWS_ACCESS_KEY_ID: {os.environ.get('AWS_ACCESS_KEY_ID', 'MISSING')[:5]}...")
+print(f"[DEBUG] Loaded GEMINI_API_KEY: {os.environ.get('GEMINI_API_KEY', 'MISSING')[:5]}...")
 
 from agents.governance_brain import build_governance_graph
 from routers.governance import router as governance_router

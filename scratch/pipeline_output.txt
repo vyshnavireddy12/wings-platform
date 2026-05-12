@@ -1,0 +1,437 @@
+/Users/vyshnavireddy/wings-platform/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.10, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+/Users/vyshnavireddy/wings-platform/venv/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/vyshnavireddy/wings-platform/venv/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/vyshnavireddy/wings-platform/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.ai.generativelanguage_v1beta supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.10, and then update google.ai.generativelanguage_v1beta.
+  warnings.warn(message, FutureWarning)
+WARNING:db:[DB] MongoDB unavailable. Falling back to FileSystem Persistence (.wings_memory.json)
+INFO:aws.aws_auth:[AWS AUTH] Loaded 'wings-sandbox' profile.
+INFO:botocore.credentials:Found credentials in shared credentials file: ~/.aws/credentials
+INFO:aws.aws_auth:[AWS AUTH] Successfully authenticated. Account: 781860574147
+INFO:botocore.credentials:Found credentials in environment variables.
+--- TEST PIPELINE START ---
+Initializing Governance Brain LangGraph pipeline...
+Executing pipeline...
+Note: This requires the GEMINI_API_KEY environment variable to be set.
+Calling Gemini 2.5 Flash via LangGraph...
+
+[AWS SCANNER] Successfully fetched 14 live Security Groups.
+[DEBUG] Raw EC2 Reservations count: 4
+[DEBUG] Found instance: i-063250785e4b99584 in state stopped
+[DEBUG] Found instance: i-0a344b0cae9cb2a3a in state stopped
+[DEBUG] Found instance: i-0c44311c4bef81b2e in state running
+[DEBUG] Found instance: i-0133bebcea7f1640c in state running
+[AWS SCANNER] Successfully fetched 4 live EC2 instances.
+[AWS SCANNER] Successfully fetched 5 live S3 buckets (Parallel).
+[AWS SCANNER] Successfully fetched 6 live EBS volumes.
+[COST AGENT] LLM Failed (Quota/404): 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+Please retry in 55.538574631s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 55
+}
+]. Using heuristics...
+[AWS SCANNER] Successfully fetched 3 live IAM users (Parallel).
+[SECURITY AGENT] LLM Failed (Quota/404): 429 You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. 
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-2.0-flash
+* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-2.0-flash
+Please retry in 53.628440586s. [links {
+  description: "Learn more about Gemini API quotas"
+  url: "https://ai.google.dev/gemini-api/docs/rate-limits"
+}
+, violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_requests"
+  quota_id: "GenerateRequestsPerMinutePerProjectPerModel-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+violations {
+  quota_metric: "generativelanguage.googleapis.com/generate_content_free_tier_input_token_count"
+  quota_id: "GenerateContentInputTokensPerModelPerMinute-FreeTier"
+  quota_dimensions {
+    key: "model"
+    value: "gemini-2.0-flash"
+  }
+  quota_dimensions {
+    key: "location"
+    value: "global"
+  }
+}
+, retry_delay {
+  seconds: 53
+}
+]. Using heuristics...
+[ACTION AGENT] Halted for human approval: sg-0e6e85ce0c6688620 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-055de083d7045a778 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0eeb38e02b2e8241c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0903439da1c175525 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0a944f69b65b67820 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0a944f69b65b67820 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0f39c0e527e306c55 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Skipping unsafe cost action: i-063250785e4b99584
+[ACTION AGENT] Skipping unsafe cost action: i-0a344b0cae9cb2a3a
+[ACTION AGENT] Halted for human approval: sg-0e6e85ce0c6688620 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-055de083d7045a778 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0eeb38e02b2e8241c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0903439da1c175525 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0448f516669038365 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0a944f69b65b67820 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0a944f69b65b67820 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-08a1b8b168d2428f3 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0f39c0e527e306c55 (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Halted for human approval: sg-0afe0029901c7b27c (Score: 50.0)
+[ACTION AGENT] Skipping unsafe cost action: i-063250785e4b99584
+[ACTION AGENT] Skipping unsafe cost action: i-0a344b0cae9cb2a3a
+=== PIPELINE EXECUTION COMPLETE ===
+
+[ Cost Intelligence Agent ]
+Gatekeeper Safe: False
+Findings Count: 4
+  1. DELETE -> vol-0b5142d979e941797 (Env: production)
+     Reasoning: HEURISTIC: Volume is unattached.
+     Savings: $12.5/mo
+
+  2. DELETE -> vol-07a063ad760ff46f4 (Env: production)
+     Reasoning: HEURISTIC: Volume is unattached.
+     Savings: $12.5/mo
+
+  3. TERMINATE -> i-063250785e4b99584 (Env: production)
+     Reasoning: HEURISTIC: Instance is stopped.
+     Savings: $15.0/mo
+
+  4. TERMINATE -> i-0a344b0cae9cb2a3a (Env: production)
+     Reasoning: HEURISTIC: Instance is stopped.
+     Savings: $15.0/mo
+
+[ Security Governance Agent ]
+Gatekeeper Safe: True
+Findings Count: 16
+  1. Risk Score 85/100 -> sg-0e6e85ce0c6688620
+     Explanation: HEURISTIC: SG wings-vuln-sg-test allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0e6e85ce0c6688620 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  2. Risk Score 85/100 -> sg-055de083d7045a778
+     Explanation: HEURISTIC: SG MAX allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-055de083d7045a778 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  3. Risk Score 85/100 -> sg-0eeb38e02b2e8241c
+     Explanation: HEURISTIC: SG launch-wizard-3 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0eeb38e02b2e8241c --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  4. Risk Score 85/100 -> sg-0903439da1c175525
+     Explanation: HEURISTIC: SG sparc-db-sg allows unrestricted access on port 5432.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0903439da1c175525 --protocol tcp --port 5432 --cidr 0.0.0.0/0
+
+  5. Risk Score 85/100 -> sg-0448f516669038365
+     Explanation: HEURISTIC: SG launch-wizard-2 allows unrestricted access on port 8000.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 8000 --cidr 0.0.0.0/0
+
+  6. Risk Score 85/100 -> sg-0448f516669038365
+     Explanation: HEURISTIC: SG launch-wizard-2 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  7. Risk Score 85/100 -> sg-0448f516669038365
+     Explanation: HEURISTIC: SG launch-wizard-2 allows unrestricted access on port 443.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 443 --cidr 0.0.0.0/0
+
+  8. Risk Score 85/100 -> sg-0a944f69b65b67820
+     Explanation: HEURISTIC: SG launch-wizard-1 allows unrestricted access on port 8080.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 8080 --cidr 0.0.0.0/0
+
+  9. Risk Score 85/100 -> sg-0a944f69b65b67820
+     Explanation: HEURISTIC: SG launch-wizard-1 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  10. Risk Score 85/100 -> sg-08a1b8b168d2428f3
+     Explanation: HEURISTIC: SG launch-wizard-5 allows unrestricted access on port 80.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 80 --cidr 0.0.0.0/0
+
+  11. Risk Score 85/100 -> sg-08a1b8b168d2428f3
+     Explanation: HEURISTIC: SG launch-wizard-5 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  12. Risk Score 85/100 -> sg-08a1b8b168d2428f3
+     Explanation: HEURISTIC: SG launch-wizard-5 allows unrestricted access on port 443.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 443 --cidr 0.0.0.0/0
+
+  13. Risk Score 85/100 -> sg-0f39c0e527e306c55
+     Explanation: HEURISTIC: SG launch-wizard-6 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0f39c0e527e306c55 --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  14. Risk Score 85/100 -> sg-0afe0029901c7b27c
+     Explanation: HEURISTIC: SG launch-wizard-4 allows unrestricted access on port 80.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 80 --cidr 0.0.0.0/0
+
+  15. Risk Score 85/100 -> sg-0afe0029901c7b27c
+     Explanation: HEURISTIC: SG launch-wizard-4 allows unrestricted access on port 22.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 22 --cidr 0.0.0.0/0
+
+  16. Risk Score 85/100 -> sg-0afe0029901c7b27c
+     Explanation: HEURISTIC: SG launch-wizard-4 allows unrestricted access on port 443.
+     Remediation: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 443 --cidr 0.0.0.0/0
+
+[ Observability Agent ]
+Gatekeeper Safe: True
+Events Count: 0
+[ Root Cause Analysis Agent ]
+Gatekeeper Safe: True
+Reports Count: 0
+[ Autonomous Action Agent ]
+Actions Evaluated: 36
+  1. Target: sg-0e6e85ce0c6688620
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0e6e85ce0c6688620 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  2. Target: sg-055de083d7045a778
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-055de083d7045a778 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  3. Target: sg-0eeb38e02b2e8241c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0eeb38e02b2e8241c --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  4. Target: sg-0903439da1c175525
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0903439da1c175525 --protocol tcp --port 5432 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  5. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 8000 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  6. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  7. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  8. Target: sg-0a944f69b65b67820
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 8080 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  9. Target: sg-0a944f69b65b67820
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  10. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 80 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  11. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  12. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  13. Target: sg-0f39c0e527e306c55
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0f39c0e527e306c55 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  14. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 80 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  15. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  16. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  17. Target: vol-0b5142d979e941797
+     Command: aws ec2 delete-volume --volume-id vol-0b5142d979e941797
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  18. Target: vol-07a063ad760ff46f4
+     Command: aws ec2 delete-volume --volume-id vol-07a063ad760ff46f4
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  19. Target: sg-0e6e85ce0c6688620
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0e6e85ce0c6688620 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  20. Target: sg-055de083d7045a778
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-055de083d7045a778 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  21. Target: sg-0eeb38e02b2e8241c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0eeb38e02b2e8241c --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  22. Target: sg-0903439da1c175525
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0903439da1c175525 --protocol tcp --port 5432 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  23. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 8000 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  24. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  25. Target: sg-0448f516669038365
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0448f516669038365 --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  26. Target: sg-0a944f69b65b67820
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 8080 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  27. Target: sg-0a944f69b65b67820
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0a944f69b65b67820 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  28. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 80 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  29. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  30. Target: sg-08a1b8b168d2428f3
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-08a1b8b168d2428f3 --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  31. Target: sg-0f39c0e527e306c55
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0f39c0e527e306c55 --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  32. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 80 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  33. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 22 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  34. Target: sg-0afe0029901c7b27c
+     Command: aws ec2 revoke-security-group-ingress --group-id sg-0afe0029901c7b27c --protocol tcp --port 443 --cidr 0.0.0.0/0
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  35. Target: vol-0b5142d979e941797
+     Command: aws ec2 delete-volume --volume-id vol-0b5142d979e941797
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+
+  36. Target: vol-07a063ad760ff46f4
+     Command: aws ec2 delete-volume --volume-id vol-07a063ad760ff46f4
+     Confidence: 50.0% (Tier 3)
+     Status: PENDING_HUMAN_APPROVAL
+

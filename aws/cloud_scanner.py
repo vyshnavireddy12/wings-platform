@@ -4,7 +4,8 @@ from aws.aws_auth import get_sandbox_session
 
 def get_live_ec2_data() -> dict:
     session = get_sandbox_session()
-    ec2 = session.client('ec2')
+    # Force Boto3 to look in Mumbai where your resources actually live!
+    ec2 = session.client('ec2', region_name='ap-south-1')
     try:
         res = ec2.describe_instances()
         instances = []
@@ -33,7 +34,7 @@ def get_live_ec2_data() -> dict:
 
 def get_live_ebs_data() -> dict:
     session = get_sandbox_session()
-    ec2 = session.client('ec2')
+    ec2 = session.client('ec2', region_name='ap-south-1')
     try:
         res = ec2.describe_volumes()
         volumes = []
@@ -288,3 +289,21 @@ def get_live_lb_data() -> dict:
     except Exception as e:
         print(f"[AWS SCANNER] ELB describe_load_balancers failed: {e}")
         return {"LoadBalancers": []}
+
+def get_live_sg_data() -> dict:
+    session = get_sandbox_session()
+    ec2 = session.client('ec2', region_name='ap-south-1')
+    try:
+        res = ec2.describe_security_groups()
+        groups = []
+        for sg in res.get('SecurityGroups', []):
+            groups.append({
+                "GroupId": sg.get("GroupId"),
+                "GroupName": sg.get("GroupName"),
+                "IpPermissions": sg.get("IpPermissions", [])
+            })
+        print(f"[AWS SCANNER] Successfully fetched {len(groups)} live Security Groups.")
+        return {"SecurityGroups": groups}
+    except Exception as e:
+        print(f"[AWS SCANNER] Security Group describe failed: {e}")
+        return {"SecurityGroups": []}

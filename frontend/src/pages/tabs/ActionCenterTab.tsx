@@ -4,7 +4,7 @@ import { CheckCircle2, RotateCcw, AlertTriangle, X, Check, Loader2 } from 'lucid
 import { type ScanResponse, type ActionPayload, approveAction, rollbackAction } from '../../api';
 
 export function ActionCenterTab() {
-  const { data } = useOutletContext<{ data: ScanResponse }>();
+  const { data, refreshScan } = useOutletContext<{ data: ScanResponse, refreshScan: () => void }>();
   
   // Initialize state with real actions from backend
   const [actions, setActions] = useState<ActionPayload[]>(data.actions || []);
@@ -30,6 +30,11 @@ export function ActionCenterTab() {
           ? { ...a, status: approved ? 'EXECUTED' : 'REJECTED' } 
           : a
       ));
+
+      // If approved and executed, trigger a refresh to show AWS state change
+      if (approved) {
+        setTimeout(() => refreshScan(), 1000); 
+      }
     } catch (error) {
       console.error("Failed to approve action:", error);
       alert("Failed to communicate with WINGS backend. Please try again.");

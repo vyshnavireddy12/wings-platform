@@ -186,7 +186,7 @@ export function AppShell() {
                  </button>
               </div>
             ) : data ? (
-              <Outlet context={{ data }} />
+              <Outlet context={{ data, refreshScan: performScan }} />
             ) : null}
           </div>
         </main>

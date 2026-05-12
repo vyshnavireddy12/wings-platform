@@ -79,6 +79,7 @@ export interface ScanResponse {
   actions?: ActionPayload[];
   resource_inventory?: ResourceSummary[];
   global_metrics?: Record<string, any>;
+  cost_history?: { month: string; spend: number; savings: number }[];
 }
 
 // Live API Interactions
